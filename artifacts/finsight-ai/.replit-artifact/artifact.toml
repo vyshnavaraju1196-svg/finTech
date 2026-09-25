@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "FinSight AI"
+description = "A personal finance analytics app that turns uploaded transaction CSVs into interactive spending insights, category breakdowns, trends, budgets, reports, and privacy-conscious AI summaries."
+version = "1.0.0"
+id = "artifacts/finsight-ai"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 26150
+
+[services.development]
+run = "pnpm --filter @workspace/finsight-ai run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/finsight-ai", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/finsight-ai/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "26150"
+BASE_PATH = "/"

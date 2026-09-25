@@ -1,0 +1,1209 @@
+# PROJECT: FINSIGHT AI
+
+## Build a World-Class, Futuristic Personal Finance Analytics SaaS Platform
+
+You are an expert full-stack engineer, senior product designer, UI/UX specialist, data visualization engineer, and AI application architect.
+
+Your task is to build **FinSight AI**, a premium, futuristic, highly interactive personal finance analytics web application that transforms uploaded CSV expense data into beautiful visualizations, actionable insights, and a comfortable, intelligent user experience.
+
+This is not a basic expense tracker.
+
+I want a product that looks like a combination of:
+
+* A premium fintech SaaS platform
+* A futuristic data analytics dashboard
+* A polished modern productivity application
+* GitHub's contribution heatmap
+* A sophisticated financial intelligence tool
+
+The website must feel like a real startup product that could be shown to customers, investors, and college project evaluators.
+
+**Prioritize visual excellence, ease of use, performance, accessibility, and reliable functionality.**
+
+Do not create a static mockup. Build a working application.
+
+---
+
+# 1. CORE PRODUCT VISION
+
+Product name: FinSight AI
+
+Tagline:
+"Understand Your Money. Master Your Future."
+
+Alternative tagline:
+"Your Spending. Visualized. Intelligent. Personal."
+
+Core workflow:
+
+1. User opens FinSight AI.
+2. User sees a beautiful landing page and dashboard.
+3. User uploads a CSV file containing expenses.
+4. Application validates and parses the CSV.
+5. Application automatically detects columns and maps transaction fields.
+6. Application cleans and normalizes the data.
+7. Application categorizes transactions.
+8. Application generates analytics and visualizations.
+9. User explores spending patterns through interactive charts.
+10. AI assistant explains spending behavior using OpenRouter.
+11. User receives budgeting insights, trends, and recommendations.
+12. User can export reports and manage their data.
+
+The entire workflow should feel simple, elegant, and seamless.
+
+---
+
+# 2. TECHNOLOGY STACK
+
+Use a modern, maintainable full-stack architecture.
+
+Preferred stack:
+
+Frontend:
+
+* React
+* TypeScript
+* Vite or Next.js, depending on the most reliable Replit setup
+* Tailwind CSS
+* shadcn/ui or an equivalent accessible component system
+* Lucide icons
+* Framer Motion for subtle animations
+* Recharts or Apache ECharts for charts
+* TanStack Query if API data fetching requires it
+* React Hook Form where useful
+
+Backend:
+
+* Node.js with Express or Next.js API routes
+* TypeScript
+* Zod for validation
+* CSV parsing library such as Papa Parse
+* Secure server-side OpenRouter API integration
+
+Database:
+
+* Use PostgreSQL with Drizzle ORM if persistent storage is needed and available.
+* Alternatively use a well-structured local demo state for the initial prototype.
+* Do not introduce a complex database setup unless it works reliably in the Replit environment.
+
+AI:
+
+* OpenRouter API
+* Model configurable through environment variables
+* All API keys must be stored in Replit Secrets / environment variables.
+* Never expose API keys in frontend JavaScript, client-side environment variables, source code, or Git commits.
+
+Charts:
+
+* Interactive and responsive charts
+* Tooltips
+* Legends
+* Filters
+* Date range controls
+* Accessible labels
+* Export-friendly presentation
+
+Use stable dependencies and keep the project runnable on Replit.
+
+---
+
+# 3. DESIGN DIRECTION — EXTREMELY IMPORTANT
+
+The UI/UX is the highest priority.
+
+The design must be futuristic, premium, elegant, and highly usable.
+
+Do not create a generic Bootstrap dashboard.
+
+Do not create an old-fashioned banking website.
+
+Do not overload the screen with random gradients, excessive glowing effects, or unnecessary animations.
+
+Create a coherent visual design system.
+
+## Design personality
+
+* Futuristic fintech
+* Premium SaaS
+* Intelligent analytics
+* Clean, minimal, high-end
+* Data-rich but easy to understand
+* Trustworthy and professional
+* Visually engaging
+* Responsive on desktop, tablet, and mobile
+
+## Suggested visual style
+
+Use a dark-first interface with an optional light mode.
+
+Dark theme:
+
+* Deep navy / charcoal background
+* Elevated cards with subtle borders
+* Soft glass-like surfaces where appropriate
+* Emerald green as a positive/financial accent
+* Violet or blue as a secondary accent
+* White and muted gray typography
+* Carefully controlled gradients
+
+Light theme:
+
+* Soft off-white background
+* White cards
+* Subtle gray borders
+* Dark text
+* Emerald and indigo accents
+
+Do not hardcode excessive colors in every component.
+Create a reusable theme and design token system.
+
+## Typography
+
+Use a modern font such as:
+
+* Inter
+* Geist
+* Plus Jakarta Sans
+
+Use clear hierarchy:
+
+* Large dashboard headings
+* Readable KPI numbers
+* Compact labels
+* Consistent font weights
+* Proper line heights
+
+## UI details
+
+Implement:
+
+* Rounded cards with consistent border radius
+* Excellent spacing
+* Beautiful hover states
+* Smooth but subtle transitions
+* Clear focus states
+* Skeleton loading states
+* Empty states
+* Helpful error messages
+* Toast notifications
+* Responsive navigation
+* Keyboard accessibility
+
+Avoid:
+
+* Clutter
+* Tiny unreadable text
+* Overly bright neon colors
+* Excessive shadows
+* Unnecessary popups
+* Fake functionality
+* Unexplained technical terminology
+
+The application must look good even when the user has no data.
+
+---
+
+# 4. LANDING PAGE
+
+Create a premium landing page before the dashboard.
+
+Sections:
+
+## Hero section
+
+Headline:
+"Your Money, Finally in Focus."
+
+Subheadline:
+"Turn everyday transactions into intelligent insights, beautiful visualizations, and better financial decisions."
+
+Buttons:
+
+* Explore Dashboard
+* Upload Your CSV
+* View Demo
+
+Include a visually impressive dashboard preview or animated data visualization.
+
+The hero should be visually striking but load quickly.
+
+## Feature section
+
+Show feature cards:
+
+* Smart Expense Analytics
+* Spending Heatmap
+* AI Financial Insights
+* Budget Tracking
+* Category Intelligence
+* Privacy-Focused Data Handling
+
+## How it works
+
+Display three or four steps:
+
+1. Upload your transactions.
+2. Understand your spending.
+3. Discover actionable insights.
+4. Track and improve your financial habits.
+
+## Trust / privacy section
+
+Clearly explain:
+
+* Data handling
+* API configuration
+* Demo mode
+* No fabricated financial guarantees
+* User control over uploaded data
+
+## Footer
+
+Include:
+
+* FinSight AI branding
+* Navigation
+* Privacy
+* Data handling information
+* Contact placeholder
+
+Make the landing page responsive and polished.
+
+---
+
+# 5. DASHBOARD ARCHITECTURE
+
+Create a professional application shell.
+
+Desktop layout:
+
+* Collapsible left sidebar
+* Top navigation bar
+* Main content area
+* Responsive cards and charts
+
+Sidebar pages:
+
+1. Overview
+2. Transactions
+3. Analytics
+4. Spending Heatmap
+5. Budgets
+6. AI Insights
+7. Goals
+8. Reports
+9. Settings
+
+Top navigation:
+
+* Application logo
+* Current date range
+* Search or quick actions
+* Theme toggle
+* User/demo profile
+* Notifications placeholder where useful
+
+The sidebar should be collapsible and remember its state within the session.
+
+On mobile:
+
+* Use a mobile-friendly navigation system.
+* Avoid horizontal overflow.
+* Ensure charts remain readable.
+* Keep the most important actions easily accessible.
+
+---
+
+# 6. CSV UPLOAD SYSTEM — CORE FUNCTIONALITY
+
+This is one of the most important features.
+
+Create an exceptionally polished upload experience.
+
+## Upload interface
+
+Support:
+
+* Drag-and-drop CSV upload
+* Browse file button
+* Upload progress state
+* File name and size display
+* Remove/reset file button
+* Sample CSV download
+* Demo dataset button
+* Clear instructions
+* Error states
+* Success confirmation
+
+Accept:
+
+* CSV files
+* Reasonable file size limits
+* UTF-8 and common delimiters where possible
+
+Validate:
+
+* File type
+* File size
+* Empty file
+* Missing required fields
+* Invalid dates
+* Invalid numeric values
+* Duplicate records where detectable
+* Malformed rows
+
+Never crash if the uploaded CSV is invalid.
+
+## Automatic column detection
+
+Support common column names such as:
+
+Date:
+
+* Date
+* Transaction Date
+* Timestamp
+
+Description:
+
+* Description
+* Merchant
+* Name
+* Payee
+
+Amount:
+
+* Amount
+* Value
+* Transaction Amount
+
+Category:
+
+* Category
+* Type
+* Expense Category
+
+Optional:
+
+* Account
+* Currency
+* Debit
+* Credit
+* Transaction Type
+* Notes
+
+The application should attempt to recognize columns automatically.
+
+If column detection is ambiguous, display a clear mapping screen.
+
+Allow the user to manually map:
+
+* Date
+* Description
+* Amount
+* Category
+* Transaction type
+
+Do not silently misinterpret columns.
+
+## Data processing
+
+After upload:
+
+* Normalize dates.
+* Normalize amounts.
+* Handle currency display.
+* Identify income and expenses when possible.
+* Avoid counting income as spending.
+* Support negative/positive amount conventions.
+* Detect possible duplicates and inform the user.
+* Handle missing categories.
+* Preserve original transaction data where possible.
+* Provide a clear import summary.
+
+Show:
+
+* Total rows processed
+* Valid transactions
+* Skipped rows
+* Warnings
+* Detected date range
+* Detected currency or currency selection
+
+Do not silently discard data.
+
+---
+
+# 7. AUTOMATIC EXPENSE CATEGORIZATION
+
+Build a category engine.
+
+Default categories:
+
+* Food & Dining
+* Groceries
+* Transportation
+* Shopping
+* Bills & Utilities
+* Rent / Housing
+* Healthcare
+* Education
+* Entertainment
+* Subscriptions
+* Travel
+* Personal Care
+* Investments / Savings
+* Income
+* Transfers
+* Other
+
+Allow:
+
+* User edits
+* Custom categories
+* Category colors
+* Category icons
+* Bulk category editing
+* Search and filter
+
+Use a transparent classification approach.
+
+Prefer:
+
+1. Existing CSV category.
+2. User-defined rules.
+3. Local keyword-based classification.
+4. Optional AI classification for unclear items.
+
+AI classification should not be required for basic analytics.
+
+Store category confidence or classification source where useful.
+
+Do not make unsupported claims that categorization is always accurate.
+
+---
+
+# 8. OVERVIEW DASHBOARD
+
+Create an exceptional overview dashboard.
+
+Display attractive KPI cards:
+
+1. Total Expenses
+2. Total Income
+3. Net Cash Flow
+4. Average Daily Spending
+5. Largest Expense Category
+6. Number of Transactions
+7. Savings Rate, when income data is available
+8. Spending Change Compared with Previous Period
+
+Each card should have:
+
+* Large readable number
+* Icon
+* Comparison indicator when valid
+* Tooltip explanation
+* Appropriate positive/negative styling
+* Empty state when unavailable
+
+Do not display misleading percentages when comparison data is missing.
+
+## Main charts
+
+Create:
+
+### A. Spending over time
+
+* Line chart or area chart
+* Daily, weekly, and monthly grouping
+* Date range filters
+* Hover tooltip
+* Total spending summary
+
+### B. Expenses by category
+
+* Interactive donut chart
+* Category labels
+* Amount and percentage
+* Click-to-filter behavior
+* Legend
+
+### C. Income vs expenses
+
+* Bar chart
+* Monthly comparison
+* Clear axis labels
+
+### D. Top merchants
+
+* Horizontal bar chart
+* Merchant spending totals
+* Clickable merchant details
+
+### E. Recent transactions
+
+* Table with date, description, category, amount
+* Pagination or virtualization where appropriate
+* Search and filtering
+* Sorting
+* Category editing
+* Income/expense badges
+
+Make charts responsive and visually consistent.
+
+---
+
+# 9. GITHUB-STYLE SPENDING HEATMAP
+
+This feature is a major visual highlight.
+
+Build a GitHub-style contribution heatmap adapted for personal spending.
+
+Page title:
+"Your Spending Activity"
+
+Subtitle:
+"See how your spending patterns change over time."
+
+## Heatmap behavior
+
+Create a calendar grid:
+
+* Columns represent weeks.
+* Rows represent days of the week.
+* Each cell represents one day.
+* Cell intensity is based on spending amount.
+
+Use green-based intensity levels:
+
+* No spending: neutral background
+* Very low spending: light green
+* Low spending: medium-light green
+* Moderate spending: medium green
+* High spending: dark green
+* Very high spending: deepest green
+
+Important:
+
+* The heatmap must use a meaningful legend.
+* Do not imply that higher spending is positive.
+* Use accessible patterns, borders, labels, or tooltips in addition to color intensity.
+* Use a separate neutral or warning indicator if needed to distinguish unusually high spending.
+
+## Interactions
+
+On hover:
+Show:
+
+* Exact date
+* Total spending
+* Number of transactions
+* Top spending category
+
+On click:
+
+* Filter transactions for that day.
+* Open a detailed spending breakdown.
+* Show relevant merchant records.
+
+Add:
+
+* Month/year selector
+* Date range selector
+* Category filter
+* Amount legend
+* Weekly/monthly summary
+* Tooltip
+* Responsive layout
+
+Create a beautiful heatmap that works on desktop and mobile.
+
+If the dataset covers less than a full year, show the available period clearly rather than fabricating dates.
+
+Add an optional toggle:
+
+* Total spending
+* Transaction count
+
+Make this feature a central part of the product identity.
+
+---
+
+# 10. ADVANCED ANALYTICS
+
+Add multiple useful analytics features.
+
+## Spending trends
+
+* Daily average
+* Weekly average
+* Monthly total
+* Month-over-month change
+* Highest spending day
+* Lowest spending day
+* Trend lines
+* Category trends
+
+## Category analytics
+
+* Category breakdown
+* Category changes over time
+* Percentage of total spending
+* Category comparison
+* Top category by month
+* Custom date range
+
+## Merchant analytics
+
+* Top merchants
+* Repeat merchants
+* Merchant spending frequency
+* Merchant category distribution
+
+## Time analysis
+
+* Spending by day of week
+* Spending by hour when timestamps exist
+* Weekend vs weekday spending
+* Monthly patterns
+* Recurring transaction candidates
+
+## Transaction analysis
+
+* Largest transactions
+* Small frequent purchases
+* Possible duplicates
+* Unusual amounts
+* Recurring payment candidates
+
+Label heuristic detections as estimates or candidates. Avoid claiming that a transaction is fraudulent or recurring with certainty.
+
+---
+
+# 11. BUDGET MANAGEMENT
+
+Build a useful budgeting module.
+
+Features:
+
+* Create monthly budgets
+* Set category budgets
+* Edit and delete budgets
+* Budget progress bars
+* Remaining budget
+* Percentage used
+* Over-budget warning
+* Near-limit warning
+* Budget history
+* Category-based budget breakdown
+
+Example:
+Food budget: ₹8,000
+Spent: ₹5,200
+Remaining: ₹2,800
+
+Support user-selectable currency display.
+
+Do not make currency assumptions without allowing the user to configure them.
+
+Use clear visual states:
+
+* Healthy budget progress
+* Approaching limit
+* Exceeded budget
+
+Do not shame users for spending.
+
+---
+
+# 12. AI FINANCIAL ASSISTANT — OPENROUTER
+
+Integrate OpenRouter using a secure server-side API.
+
+Environment variables:
+
+* OPENROUTER_API_KEY
+* OPENROUTER_MODEL
+* Optional application URL and title headers if needed
+
+Never hardcode the key.
+Never expose it in the browser.
+Never log secrets.
+Never commit secrets to source control.
+
+## AI assistant UI
+
+Create a polished chat panel or dedicated AI Insights page.
+
+Name:
+"FinSight Intelligence"
+
+Example prompts:
+
+* "Where did I spend the most this month?"
+* "Compare this month with last month."
+* "What are my top spending categories?"
+* "Find unusual spending patterns."
+* "Summarize my financial activity."
+* "Help me create a budget."
+* "What subscriptions might I be paying for?"
+* "Show my biggest spending days."
+* "What changes can I consider to reduce expenses?"
+
+## AI data access
+
+Do not send the entire raw transaction dataset unnecessarily.
+
+Create a summarized analytics payload containing only the data needed for the question.
+
+Potential summary fields:
+
+* Date range
+* Total income
+* Total expenses
+* Net cash flow
+* Category totals
+* Monthly totals
+* Merchant totals
+* Top spending days
+* Budget status
+* Recurring transaction candidates
+
+For transaction-level questions, retrieve only the relevant filtered records.
+
+## AI response rules
+
+The AI should:
+
+* Explain calculations clearly.
+* Distinguish facts from estimates.
+* State when information is unavailable.
+* Avoid inventing transaction data.
+* Avoid claiming guaranteed financial outcomes.
+* Avoid presenting personalized investment recommendations as professional financial advice.
+* Never fabricate a CSV analysis.
+* Respect user privacy.
+* Use readable formatting.
+* Provide actionable but nonjudgmental suggestions.
+
+Add loading states and API error handling.
+
+If the OpenRouter key is missing:
+
+* Display a clear configuration message.
+* Keep all non-AI analytics functional.
+* Provide a demo AI mode only if explicitly labeled as demo/static output.
+* Never pretend a real AI request succeeded.
+
+---
+
+# 13. FINANCIAL GOALS
+
+Build a goal tracking feature.
+
+Users can create:
+
+* Savings goal
+* Emergency fund goal
+* Travel goal
+* Education goal
+* Custom goal
+
+Fields:
+
+* Goal name
+* Target amount
+* Current amount
+* Target date
+* Optional notes
+
+Display:
+
+* Progress ring
+* Amount remaining
+* Target date
+* Progress percentage
+* Goal cards
+* Edit and delete controls
+
+Allow manual updates.
+
+Do not assume that expenses alone prove how much the user has saved.
+
+---
+
+# 14. TRANSACTION EXPLORER
+
+Create a professional transaction table.
+
+Features:
+
+* Search
+* Date filtering
+* Category filtering
+* Amount filtering
+* Income/expense filter
+* Merchant filter
+* Sorting
+* Pagination
+* Responsive mobile view
+* Transaction detail drawer
+* Edit category
+* Add notes
+* Mark reviewed
+* Bulk selection where practical
+* Export filtered data
+
+Include clear empty states.
+
+For large CSVs, avoid rendering every row at once if it causes performance issues.
+
+---
+
+# 15. REPORTS AND EXPORT
+
+Create a Reports page.
+
+Features:
+
+* Monthly financial summary
+* Category breakdown
+* Income vs expenses
+* Spending trends
+* Budget summary
+* Heatmap snapshot where practical
+
+Export options:
+
+* CSV for filtered transactions
+* PDF summary if reliable and feasible
+* Downloadable report view
+* Print-friendly layout
+
+Do not implement a fake export button.
+If PDF generation is not ready, clearly label it as unavailable or implement it properly.
+
+---
+
+# 16. IMPORT HISTORY AND DATA MANAGEMENT
+
+Add a settings/data page.
+
+Features:
+
+* Current dataset details
+* Import history when persistence is enabled
+* Clear current dataset
+* Delete imported data
+* Demo dataset reset
+* Currency setting
+* Theme setting
+* Date format setting
+* Category management
+* Privacy information
+
+If using local browser storage:
+
+* Explain its limitations.
+* Do not claim server-side persistence.
+* Do not store sensitive data in insecure locations unnecessarily.
+
+Provide confirmation before destructive actions.
+
+---
+
+# 17. DEMO MODE
+
+Create a high-quality demo dataset.
+
+The demo data should include:
+
+* Several months of transactions
+* Multiple categories
+* Various merchants
+* Income and expenses
+* Recurring transaction candidates
+* Different spending amounts
+* Data suitable for heatmaps and charts
+
+The demo dataset must be clearly labeled as fictional/sample data.
+
+Allow users to explore the full interface without uploading their own CSV.
+
+The application must still be functional if the user has no uploaded data.
+
+Do not mix demo data with user data without clear labeling and reset controls.
+
+---
+
+# 18. ANIMATIONS AND MICRO-INTERACTIONS
+
+Use animation carefully.
+
+Add:
+
+* Smooth page transitions
+* Card hover effects
+* Animated chart entrance
+* Progress bar transitions
+* Upload success animation
+* Skeleton loading
+* Modal transitions
+* Sidebar animation
+* Tooltip animation
+* Number count-up only when it improves usability
+
+Do not use excessive animation.
+Respect reduced-motion accessibility preferences where practical.
+
+Performance is more important than animation quantity.
+
+---
+
+# 19. RESPONSIVE DESIGN
+
+The application must work on:
+
+* Desktop
+* Laptop
+* Tablet
+* Mobile
+
+Test:
+
+* 1440px desktop
+* 1280px laptop
+* 1024px tablet landscape
+* 768px tablet
+* 390px mobile
+* 360px mobile
+
+Ensure:
+
+* No broken layouts
+* No overflowing charts
+* No tiny buttons
+* Readable table behavior
+* Responsive sidebar
+* Touch-friendly controls
+* Accessible forms
+
+Use a responsive chart container strategy.
+
+---
+
+# 20. ACCESSIBILITY
+
+Implement:
+
+* Semantic HTML
+* Keyboard navigation
+* Visible focus states
+* Accessible buttons
+* Proper form labels
+* Color contrast
+* Accessible chart summaries
+* Non-color indicators where needed
+* Meaningful error messages
+* Reduced-motion support
+
+Do not rely only on color to communicate financial meaning.
+
+---
+
+# 21. PERFORMANCE
+
+Optimize for fast interaction.
+
+Requirements:
+
+* Avoid unnecessary re-renders.
+* Memoize expensive analytics calculations where appropriate.
+* Parse CSV without freezing the interface.
+* Use loading indicators for expensive operations.
+* Handle large datasets gracefully.
+* Avoid unnecessary API calls.
+* Cache or reuse computed analytics during the session.
+* Use lazy loading for nonessential screens if beneficial.
+
+Do not sacrifice reliability for visual effects.
+
+---
+
+# 22. SECURITY AND PRIVACY
+
+Implement secure defaults.
+
+* Store OpenRouter credentials server-side.
+* Validate uploaded files.
+* Sanitize displayed user-controlled text.
+* Do not execute uploaded content.
+* Avoid exposing private transaction data in URLs.
+* Do not log raw financial records unnecessarily.
+* Use secure error responses.
+* Explain what data is processed locally and what is sent to AI services.
+* Use a clear consent/information message before sending transaction summaries to an external AI provider.
+
+Do not claim that the application is fully secure or compliant with a regulation unless it has actually been verified.
+
+---
+
+# 23. ERROR HANDLING
+
+The application must handle:
+
+* Invalid CSV
+* Missing columns
+* Empty dataset
+* Unsupported format
+* Corrupt records
+* Invalid dates
+* Invalid amounts
+* AI API errors
+* Rate limits
+* Network failures
+* Missing API key
+* Empty search results
+* No income data
+* Missing comparison period
+
+Every error should provide a helpful next step.
+
+Do not show raw stack traces to end users.
+
+---
+
+# 24. CODE QUALITY
+
+Use a clean project structure.
+
+Suggested organization:
+
+* components/
+* pages/ or app/
+* lib/
+* services/
+* types/
+* hooks/
+* server/
+* utils/
+
+Requirements:
+
+* TypeScript types
+* Reusable components
+* Reusable chart components
+* Separate data processing from UI
+* Separate AI service from frontend
+* Clear function names
+* Avoid giant components
+* Avoid unnecessary duplicate code
+* Use environment configuration
+* Include a README
+
+Do not leave unfinished placeholder components presented as complete functionality.
+
+---
+
+# 25. IMPLEMENTATION STRATEGY
+
+Work in stages.
+
+## PHASE 1 — Foundation
+
+* Set up the application.
+* Create design tokens.
+* Build landing page.
+* Build dashboard shell.
+* Add navigation.
+* Add theme support.
+* Add demo dataset.
+
+## PHASE 2 — Core analytics
+
+* CSV upload.
+* Column mapping.
+* Data normalization.
+* Expense categorization.
+* KPI cards.
+* Charts.
+* Transactions table.
+
+## PHASE 3 — Signature features
+
+* GitHub-style spending heatmap.
+* Advanced analytics.
+* Budget tracking.
+* Transaction explorer.
+* Reports.
+
+## PHASE 4 — AI
+
+* Secure OpenRouter server integration.
+* Financial summary generation.
+* AI chat.
+* API error handling.
+* Privacy messaging.
+
+## PHASE 5 — Polish
+
+* Responsive design.
+* Accessibility.
+* Animations.
+* Loading states.
+* Error states.
+* Performance improvements.
+* Final testing.
+
+Prioritize a working end-to-end MVP before implementing optional features.
+
+---
+
+# 26. ACCEPTANCE CRITERIA
+
+Before considering the project complete, verify:
+
+1. The application runs successfully in Replit.
+2. The landing page looks premium.
+3. Dashboard navigation works.
+4. Demo dataset works.
+5. CSV upload works.
+6. Column mapping works when needed.
+7. Invalid CSV files are handled safely.
+8. Expense totals are mathematically correct.
+9. Income and expenses are distinguished when supported by the data.
+10. Charts show actual computed data.
+11. Pie chart totals are consistent with category totals.
+12. Heatmap values correspond to actual spending.
+13. Heatmap tooltips show correct daily values.
+14. Date filters update all relevant analytics.
+15. Transactions can be searched and filtered.
+16. Budget calculations are correct.
+17. AI requests use server-side credentials.
+18. The app remains usable without an AI key.
+19. No fake success messages.
+20. No broken buttons.
+21. Responsive layout works.
+22. No obvious console errors in normal operation.
+23. README includes setup and environment instructions.
+
+---
+
+# 27. IMPORTANT DEVELOPMENT RULES
+
+* Do not ask me to manually write large amounts of code.
+* Implement the project directly in Replit.
+* Explain what you are building briefly as you work.
+* If a feature is too large, build a reliable MVP version first.
+* Do not remove working features when adding new features.
+* Test existing functionality after major changes.
+* Use realistic sample data.
+* Never fabricate financial analytics.
+* Never expose API keys.
+* Do not use fake charts for uploaded data.
+* Keep UI/UX consistent across all pages.
+* Use polished empty states.
+* Make the final result presentation-ready.
+
+Start by creating the foundation and core UI, then implement CSV processing and the main dashboard. Continue through the phases in priority order and verify each major feature.
