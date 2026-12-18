@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: openrouter
+    description: OpenRouter financial insights
 paths:
   /healthz:
     get:
@@ -24,6 +26,36 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /openrouter/insights:
+    post:
+      operationId: createFinancialInsight
+      tags: [openrouter]
+      summary: Answer a question using aggregated financial analytics
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FinanceInsightInput"
+      responses:
+        "200":
+          description: AI-generated financial explanation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FinanceInsight"
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "503":
+          description: AI service is not configured or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +65,119 @@ components:
           type: string
       required:
         - status
+    FinanceInsightInput:
+      type: object
+      properties:
+        question:
+          type: string
+          minLength: 1
+          maxLength: 1000
+        summary:
+          $ref: "#/components/schemas/FinanceSummary"
+      required:
+        - question
+        - summary
+    FinanceSummary:
+      type: object
+      properties:
+        currency:
+          type: string
+          minLength: 3
+          maxLength: 3
+        dateRange:
+          type: string
+          maxLength: 100
+        totalIncome:
+          type: number
+        totalExpenses:
+          type: number
+        netCashFlow:
+          type: number
+        transactionCount:
+          type: integer
+        categories:
+          type: array
+          maxItems: 30
+          items:
+            $ref: "#/components/schemas/FinanceCategoryTotal"
+        monthlyTotals:
+          type: array
+          maxItems: 36
+          items:
+            $ref: "#/components/schemas/FinanceMonthlyTotal"
+        topMerchants:
+          type: array
+          maxItems: 20
+          items:
+            $ref: "#/components/schemas/FinanceMerchantTotal"
+        topSpendingDays:
+          type: array
+          maxItems: 20
+          items:
+            $ref: "#/components/schemas/FinanceDayTotal"
+      required:
+        - currency
+        - dateRange
+        - totalIncome
+        - totalExpenses
+        - netCashFlow
+        - transactionCount
+        - categories
+        - monthlyTotals
+        - topMerchants
+        - topSpendingDays
+    FinanceCategoryTotal:
+      type: object
+      properties:
+        category:
+          type: string
+          maxLength: 80
+        amount:
+          type: number
+      required: [category, amount]
+    FinanceMonthlyTotal:
+      type: object
+      properties:
+        month:
+          type: string
+          maxLength: 20
+        income:
+          type: number
+        expenses:
+          type: number
+      required: [month, income, expenses]
+    FinanceMerchantTotal:
+      type: object
+      properties:
+        merchant:
+          type: string
+          maxLength: 120
+        amount:
+          type: number
+        count:
+          type: integer
+      required: [merchant, amount, count]
+    FinanceDayTotal:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date
+        amount:
+          type: number
+      required: [date, amount]
+    FinanceInsight:
+      type: object
+      properties:
+        answer:
+          type: string
+        model:
+          type: string
+      required: [answer, model]
+    ApiError:
+      type: object
+      properties:
+        error:
+          type: string
+      required: [error]
 
